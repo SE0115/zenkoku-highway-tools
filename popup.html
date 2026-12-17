@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{font:14px system-ui,sans-serif;margin:0;padding:12px;width:290px}
+h1{font-size:14px;margin:0 0 10px}
+label{display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer}
+.num{width:90px}
+small{color:#666;display:block;margin-top:10px;line-height:1.5}
+</style>
+<h1>全開ハイウェイ ツール</h1>
+<label><input type="checkbox" id="noPause"> フォーカスが外れても一時停止しない</label>
+<label><input type="checkbox" id="pad"> 仮想コントローラーを表示</label>
+<label><input type="checkbox" id="hideCars"> 周囲の車（一般車）を消す</label>
+<label><input type="checkbox" id="noWall"> 壁に当たっても減速しない</label>
+<label><input type="checkbox" id="skyWall"> 壁を無限の高さにして道路から逸脱しない</label>
+<label><input type="checkbox" id="hover"> Spaceキーで浮上／着陸（浮上中は壁を貫通）</label>
+<label>浮上する高さ: <input type="number" id="hoverH" min="0" step="any" class="num"> m</label>
+<div style="margin:4px 0 4px 18px;line-height:1.9">空中（地上の倍率とは独立）：<br>
+速度 <input type="number" id="airSpd" min="0" step="any" class="num"> km/h　加速 <input type="number" id="airAcc" min="0" step="any" class="num"> m/s²<br>
+ブレーキ <input type="number" id="airBrk" min="0" step="any" class="num"> m/s²　旋回 <input type="number" id="airTurn" min="0" step="any" class="num"> rad/s<br>
+上下速度 <input type="number" id="airClimb" min="0" step="any" class="num"> m/s<br>
+<small>浮上中：WASDで前後左右、←→で旋回、↑↓で高度</small></div>
+<label><input type="checkbox" id="noBounce"> 壁に当たっても跳ね返らない</label>
+<label style="display:block">最高速度: <input type="number" id="speedKN" min="0.1" step="any" class="num">倍<br><input type="range" id="speedK" min="0.5" max="100" step="0.5" style="width:100%"></label>
+<label style="display:block">加速: <input type="number" id="accKN" min="0.1" step="any" class="num">倍<br><input type="range" id="accK" min="0.5" max="100" step="0.5" style="width:100%"></label>
+<label style="display:block">ブレーキ: <input type="number" id="brakeKN" min="0.1" step="any" class="num">倍<br><input type="range" id="brakeK" min="0.5" max="100" step="0.5" style="width:100%"></label>
+<label style="display:block">ハンドリング（グリップ）: <input type="number" id="gripKN" min="0.1" step="any" class="num">倍<br><input type="range" id="gripK" min="0.5" max="100" step="0.5" style="width:100%"></label>
+<label><input type="checkbox" id="speedRec"> 倍率が1.0以外でも記録（ランキング等）を送信する</label>
+<small>数値欄は上限なし（スライダーは0.5〜100倍）。</small>
+<small id="note" style="color:#b45309"></small>
+<small>仮想キー：押している間だけ入力／ダブルクリックでロック（水色）、もう一度ダブルクリックで解除。設定は即時反映されます。</small>
+<script src="popup.js"></script>
