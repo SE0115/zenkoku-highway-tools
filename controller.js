@@ -1,7 +1,7 @@
 // ISOLATED world: 設定の同期 + 仮想コントローラー
 (function () {
   var root = document.documentElement;
-  var DEFAULTS = { noPause: true, pad: true, hideCars: false, speedK: 1, accK: 1, brakeK: 1, gripK: 1, speedRec: false, noWall: false, noBounce: false, skyWall: false, hover: false, hoverH: 30, airSpd: 200, airAcc: 40, airBrk: 40, airTurn: 1.5, airClimb: 30 };
+  var DEFAULTS = { noPause: true, pad: true, hideCars: false, speedK: 1, accK: 1, brakeK: 1, gripK: 1, speedRec: false, noWall: false, noBounce: true, skyWall: false, hover: false, hoverH: 30, airSpd: 200, airAcc: 40, airBrk: 40, airTurn: 1.5, airClimb: 30 };
   var padEl = null;
 
   function apply(s) {

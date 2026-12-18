@@ -2,13 +2,13 @@
   "manifest_version": 3,
   "name": "全開ハイウェイ ツール",
   "version": "1.0.0",
-  "description": "全開ハイウェイ：フォーカス喪失時の自動一時停止をオンオフ／仮想キー／周囲の車を消す",
+  "description": "全開ハイウェイ：フォーカス喪失時の自動一時停止をオンオフ／仮想キー／周囲の車を消す／チャットの自分の投稿を編集・削除",
   "permissions": ["storage"],
   "action": { "default_popup": "popup.html", "default_title": "全開ハイウェイ ツール" },
   "content_scripts": [
     {
       "matches": ["https://akuzawa.gunma.jp/games/zenkai/*"],
-      "js": ["nopause.js", "hidecars.js", "speedscale.js"],
+      "js": ["nopause.js", "hidecars.js", "speedscale.js", "camera.js", "warp.js"],
       "run_at": "document_start",
       "all_frames": true,
       "world": "MAIN"
@@ -18,6 +18,12 @@
       "js": ["controller.js"],
       "run_at": "document_start",
       "all_frames": true
+    },
+    {
+      "matches": ["https://akuzawa.gunma.jp/community*"],
+      "js": ["chatedit.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
     }
   ]
 }

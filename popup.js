@@ -1,4 +1,4 @@
-var D = { noPause: true, pad: true, hideCars: false, speedK: 1, accK: 1, brakeK: 1, gripK: 1, speedRec: false, noWall: false, noBounce: false, skyWall: false, hover: false, hoverH: 30, airSpd: 200, airAcc: 40, airBrk: 40, airTurn: 1.5, airClimb: 30 };
+var D = { noPause: true, pad: true, hideCars: false, speedK: 1, accK: 1, brakeK: 1, gripK: 1, speedRec: false, noWall: false, noBounce: true, skyWall: false, hover: false, hoverH: 30, airSpd: 200, airAcc: 40, airBrk: 40, airTurn: 1.5, airClimb: 30 };
 chrome.storage.local.get(D, function (s) {
   ["noPause", "pad", "hideCars", "speedRec", "noWall", "noBounce", "skyWall", "hover"].forEach(function (k) {
     var el = document.getElementById(k);
